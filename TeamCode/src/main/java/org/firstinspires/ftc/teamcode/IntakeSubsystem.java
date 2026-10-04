@@ -11,30 +11,33 @@ public class IntakeSubsystem extends SubsystemBase {
 
     // declare motors, servos, sensors, etc. here. A particular piece of hardware should only belong to one subsystem
     // Usually, we declare them as private final variables so they can only be set in the constructor and not accidentally changed later
-    private final DcMotor testMotor;
+    private final DcMotor intakeMotor;
     private final Telemetry telemetry;
 
     // Constructor - if we want to use any motors/servos/sensors, we need to pass in hardwareMap as a parameter as hardwareMap is only accessible in the CommandOpMode;
     // if we want to send telemetry data, we similarly need to pass in telemetry as a parameter
     public IntakeSubsystem(HardwareMap hardwareMap, Telemetry telemetry) {
-        this.testMotor = hardwareMap.get(DcMotor.class, "testMotor"); // instantiate the motor using hardwareMap and the motor's name in the config file on driverhub
+        this.intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor"); // instantiate the motor using hardwareMap and the motor's name in the config file on driverhub
         this.telemetry = telemetry; // store the telemetry object (that is passed in as a parameter) so we can send telemetry data from this subsystem
     }
 
     // Next, we can write methods to control the motors/servos/sensors in this subsystem. These methods will be called by commands to perform actions.
     public void setIntakePower(double power) { // pretending this is an intake subsystem, we can set the power of the motor using this method
-        testMotor.setPower(power); // set the motor's power level
+        intakeMotor.setPower(power); // set the motor's power level
     }
 
     public void stopIntake() { // method to stop the intake motor
-        testMotor.setPower(0); // set the motor's power level to 0
+        intakeMotor.setPower(0); // set the motor's power level to 0
     }
 
+    public void runOuttake() {
+        intakeMotor.setPower(-1);
+    }
     // The periodic method is called repeatedly while the op mode is active, as long as the subsystem is registered with the command scheduler.
     // Put any code here that you want to run repeatedly, such as sending telemetry data or checking sensor values.
     @Override
     public void periodic() {
-        telemetry.addData("Motor Power", testMotor.getPower()); // send telemetry data for the motor's power level
+        telemetry.addData("Motor Power", intakeMotor.getPower()); // send telemetry data for the motor's power level
         // note: we do not call telemetry.update() in subsystems since it is already called in the run() method of the CommandOpMode; we can simply just add data
     }
 }

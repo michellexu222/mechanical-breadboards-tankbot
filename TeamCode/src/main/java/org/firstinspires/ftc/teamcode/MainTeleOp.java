@@ -12,7 +12,7 @@ Some background info:
  */
 
 @TeleOp // Denotes this as a TeleOp, @Autonomous would denote it as an autonomous op mode
-public class FtcLibTest extends CommandOpMode{
+public class MainTeleOp extends CommandOpMode{
 
     // Declare our subsystems here, as well as things like Gamepads
     // In this example, we have a demo intake subsystem with a command to run the intake
@@ -37,6 +37,7 @@ public class FtcLibTest extends CommandOpMode{
         // Below, we bind the command to a button on the gamepad.
         // For example, here, we bind it to button A and use toggleWhenPressed() so that pressing the button will start the command and pressing it again will stop it
         gamepadEx1.getGamepadButton(GamepadKeys.Button.A).toggleWhenPressed(new RunIntakeCommand(intakeSubsystem)); // we pass in the subsystem we just created to the command
+        gamepadEx1.getGamepadButton(GamepadKeys.Button.Y).whileHeld(new OuttakeCommand(intakeSubsystem));
 
 
         // Alternatively, we can set the default command for the subsystem which will run when no other command is using the subsystem
