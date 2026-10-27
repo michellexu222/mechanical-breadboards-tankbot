@@ -2,11 +2,11 @@ package org.firstinspires.ftc.teamcode;
 
 import com.arcrobotics.ftclib.command.CommandBase;
 
-public class OuttakeCommand extends CommandBase {
+public class ReverseIntakeCommand extends CommandBase {
 
     private final IntakeSubsystem intakeSubsystem;
 
-    public OuttakeCommand(IntakeSubsystem subsystem) {
+    public ReverseIntakeCommand(IntakeSubsystem subsystem) {
 
         this.intakeSubsystem = subsystem;
         addRequirements(intakeSubsystem);

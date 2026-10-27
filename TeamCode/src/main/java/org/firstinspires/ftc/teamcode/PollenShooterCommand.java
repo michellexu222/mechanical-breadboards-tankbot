@@ -21,8 +21,8 @@ public class PollenShooterCommand extends CommandBase {
  
     @Override
     public void initialize() {
-        double distance = limelight.getDistanceFromTag();
-        shooter.runFlywheel(distance);
+        //double distance = limelight.getDistanceFromTag();
+        //shooter.runFlywheel(distance);
         
         
 

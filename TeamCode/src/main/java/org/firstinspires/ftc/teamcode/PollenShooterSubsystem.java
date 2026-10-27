@@ -21,8 +21,8 @@ public class PollenShooterSubsystem extends SubsystemBase {
     }
 
     public void runFlywheel (double distance) {
-        double targetVel = getTargetVelocity(distance);
-        flywheel.setVelocity(targetVel);
+        //double targetVel = getTargetVelocity(distance);
+        //flywheel.setVelocity(targetVel);
 
     }
 
@@ -30,7 +30,7 @@ public class PollenShooterSubsystem extends SubsystemBase {
         flywheel.setPower(0);
     }
 
-    private double getTargetVelocity(double distance) {
-        //
-    }
+//    private double getTargetVelocity(double distance) {
+//        //
+//    }
 }
