@@ -53,13 +53,39 @@ public class VisionSubsystem extends SubsystemBase {
                 .get(0).getTargetXDegrees();
     }
 
-    // Returns the horizontal angle to the first detected AprilTag in degrees
+    // Returns the vertical angle to the first detected AprilTag in degrees
     // Helps with estimating the target's distance vertically
     public double getTY() {
         if (!hasTarget()) return 0.0;
 
         return result.getFiducialResults()
                 .get(0).getTargetYDegrees();
+    }
+    public double getDistance(double targetXDegrees, double targetYDegrees){
+        double CAMERA_HEIGHT = 12.0;
+        double CAMERA_HEIGHT = 12.0;
+        double TARGET_HEIGHT = 48.0;
+        double CAMERA_MOUNT_ANGLE = 16.0;
+        if (!hasTarget()) return -1;
+
+        LLResult result = limelight.getLatestResult();
+        if (result != null && result.isValid()) {
+            // 1. Get the current vertical offset from the network tables
+            double ty = getTY();
+
+            // 2. Sum the mount angle and the target offset angle
+            double totalAngleDegrees = CAMERA_MOUNT_ANGLE + ty;
+
+            // 3. Convert the total angle to radians (Math.tan requires radians)
+            double totalAngleRadians = Math.toRadians(totalAngleDegrees);
+
+            // 4. Calculate and return the floor distance
+            double heightDifference = TARGET_HEIGHT - CAMERA_HEIGHT;
+            double distance = heightDifference / Math.tan(totalAngleRadians);
+        }
+
+        return distance;
+
     }
 
     // Returns the robot's estimated position and orientation on the field.
@@ -89,5 +115,11 @@ public class VisionSubsystem extends SubsystemBase {
 
     public void stop() {
         limelight.stop();
+    }
+    public double getTargetVelocity() {
+        if (!hasTarget()) {
+            return 0.0;
+        }
+
     }
 }
