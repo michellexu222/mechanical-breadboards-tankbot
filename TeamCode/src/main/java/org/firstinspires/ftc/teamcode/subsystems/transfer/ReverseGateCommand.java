@@ -1,14 +1,14 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.subsystems.transfer;
 
-import com.arcrobotics.ftclib.command.CommandBase;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.CRServo;
+
+import org.firstinspires.ftc.teamcode.subsystems.pollenshooter.PollenShooterSubsystem;
 
 public class ReverseGateCommand extends Command Base {
     private CRServo feederServo;
 
-    public ReverseGateCommand (HardwareMap hardwareMap PollenShooterSubsystem subsytem) {
+    public ReverseGateCommand (HardwareMap hardwareMap PollenShooterSubsystem subsystem) {
         this.pollenShooterSubsystem = subsytem;
         addRequirements(pollenShooterSubsystem);
 

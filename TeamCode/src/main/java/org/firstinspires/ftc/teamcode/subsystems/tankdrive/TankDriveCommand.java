@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.subsystems.tankdrive;
 
 import com.arcrobotics.ftclib.command.CommandBase;
 
@@ -19,7 +19,7 @@ public class TankDriveCommand extends CommandBase {
 
     @Override
     public void execute() {
-        drive.drive(forward.getAsDouble(), rotation.getAsDouble());
+        drive.driveArcade(forward.getAsDouble(), rotation.getAsDouble());
     }
 
 }

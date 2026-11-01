@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.subsystems.vision;
 
 import com.arcrobotics.ftclib.command.SubsystemBase;
 import com.qualcomm.hardware.limelightvision.LLResult;
@@ -30,15 +30,15 @@ public class VisionSubsystem extends SubsystemBase {
     }
 
     // Returns true if the latest result contains at least one AprilTag
-    public boolean hasTarget() {
-        return result != null && result.isValid()
-                && !result.getFiducialResults().isEmpty();
+    public boolean hasTarget(int targetId) {
+        return result != null && result.isValid() && !result.getFiducialResults().isEmpty() &&
+                result.getFiducialResults().stream().anyMatch(tag -> tag.getFiducialId() == targetId);
     }
 
     // Returns the ID number of the first detected AprilTag
     // Returns -1 if no AprilTag is currently being detected
-    public int getTagID() {
-        if (!hasTarget()) return -1;
+    public int getTagID(int targetId) {
+        if (!hasTarget(targetId)) return -1;
 
         return result.getFiducialResults()
                 .get(0).getFiducialId();
@@ -46,8 +46,8 @@ public class VisionSubsystem extends SubsystemBase {
 
     // Returns the horizontal angle to the first detected AprilTag in degrees
     // Helps determine whether the robot needs to turn
-    public double getTX() {
-        if (!hasTarget()) return 0.0;
+    public double getTX(int targetId) {
+        if (!hasTarget(targetId)) return 0.0;
 
         return result.getFiducialResults()
                 .get(0).getTargetXDegrees();
@@ -55,8 +55,8 @@ public class VisionSubsystem extends SubsystemBase {
 
     // Returns the horizontal angle to the first detected AprilTag in degrees
     // Helps with estimating the target's distance vertically
-    public double getTY() {
-        if (!hasTarget()) return 0.0;
+    public double getTY(int targetId) {
+        if (!hasTarget(targetId)) return 0.0;
 
         return result.getFiducialResults()
                 .get(0).getTargetYDegrees();

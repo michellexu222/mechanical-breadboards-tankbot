@@ -1,7 +1,7 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.subsystems.mecanumdrive;
 
 import com.arcrobotics.ftclib.command.CommandBase;
-import org.firstinspires.ftc.ftccommon.internal.manualcontrol.commands.AnalogCommands;
+
 import java.util.function.DoubleSupplier;
 
 
@@ -20,6 +20,6 @@ public class MecDriveCommand extends CommandBase {
     }
     @Override
     public void execute() {
-        mecanumDriveSubsystem.mecanumDrive(strafe.getAsDouble(), forward.getAsDouble(), turn.getAsDouble());
+        mecanumDriveSubsystem.driveRobotCentric(strafe.getAsDouble(), forward.getAsDouble(), turn.getAsDouble());
     }
 }

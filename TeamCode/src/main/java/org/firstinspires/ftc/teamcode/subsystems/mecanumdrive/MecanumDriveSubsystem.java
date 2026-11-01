@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.subsystems.mecanumdrive;
 
 import com.arcrobotics.ftclib.command.SubsystemBase;
 import com.arcrobotics.ftclib.drivebase.MecanumDrive;
@@ -19,7 +19,11 @@ public class MecanumDriveSubsystem extends SubsystemBase {
 
 
     }
-    public void mecanumDrive(double strafe, double forward, double turn){
+    public void driveRobotCentric(double strafe, double forward, double turn){
         drive.driveRobotCentric(strafe, forward, turn);
+    }
+
+    public void stop() {
+        drive.stop();
     }
 }
