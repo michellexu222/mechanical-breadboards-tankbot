@@ -13,21 +13,33 @@ public class IntakeSubsystem extends SubsystemBase {
     // Usually, we declare them as private final variables so they can only be set in the constructor and not accidentally changed later
     private final DcMotor intakeMotor;
     private final Telemetry telemetry;
+    private boolean isRunning = false;
 
     // Constructor - if we want to use any motors/servos/sensors, we need to pass in hardwareMap as a parameter as hardwareMap is only accessible in the CommandOpMode;
     // if we want to send telemetry data, we similarly need to pass in telemetry as a parameter
     public IntakeSubsystem(HardwareMap hardwareMap, Telemetry telemetry) {
-        this.intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor"); // instantiate the motor using hardwareMap and the motor's name in the config file on driverhub
+        this.intakeMotor = hardwareMap.get(DcMotor.class, "intake_motor"); // instantiate the motor using hardwareMap and the motor's name in the config file on driverhub
         this.telemetry = telemetry; // store the telemetry object (that is passed in as a parameter) so we can send telemetry data from this subsystem
     }
 
     // Next, we can write methods to control the motors/servos/sensors in this subsystem. These methods will be called by commands to perform actions.
-    public void setIntakePower(double power) { // pretending this is an intake subsystem, we can set the power of the motor using this method
-        intakeMotor.setPower(power); // set the motor's power level
+    public void setIntakePower(double power) {
+        intakeMotor.setPower(power);
+        isRunning = (power != 0);
     }
 
+    public void toggleIntake() {
+        if (isRunning) {
+            stopIntake();
+        } else {
+            setIntakePower(1.0);
+            isRunning = true;
+        }
+    }
     public void stopIntake() { // method to stop the intake motor
-        intakeMotor.setPower(0); // set the motor's power level to 0
+
+        intakeMotor.setPower(0);
+        isRunning = false;
     }
 
     public void runOuttake() {

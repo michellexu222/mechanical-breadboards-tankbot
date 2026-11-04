@@ -11,31 +11,31 @@ public class OpenGateCommand extends CommandBase {
     private CRServo feederServo;
 
     public OpenGateCommand (HardwareMap hardwareMap, PollenShooterSubsystem subsystem) {
-        this.pollenShooterSubsystem = subsystem;
-        addRequirements(pollenShooterSubsystem);
+//        this.pollenShooterSubsystem = subsystem;
+//        addRequirements(pollenShooterSubsystem);
 
     }
 
 
-    @Override
-    public void initialize() {
-        pollenShooterSubsystem.OpenGate();
-    }
-
-    @Override
-    public void execute () {
-
-    }
+//    @Override
+//    public void initialize() {
+//        pollenShooterSubsystem.OpenGate();
+//    }
+//
+//    @Override
+//    public void execute () {
+//
+//    }
 
     @Override
     public boolean isFinished() {
         return false;
     }
-
-    @Override
-    public void end(boolean interrupted) {
-        pollenShooterSubsystem.stopOpenGate();
-    }
+//
+//    @Override
+//    public void end(boolean interrupted) {
+//        pollenShooterSubsystem.stopOpenGate();
+//    }
 
 
 }

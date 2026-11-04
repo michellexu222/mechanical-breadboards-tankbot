@@ -23,6 +23,8 @@ public class TankRobotContainer extends BaseRobotContainer {
                 () -> -driverGamepad.getLeftY(), // forward / backward
                 () -> driverGamepad.getRightX() // rotation
         ));
+
+        configureSharedBindings();
     }
     @Override
     protected Command getAlignToTagCommand(int targetId) {

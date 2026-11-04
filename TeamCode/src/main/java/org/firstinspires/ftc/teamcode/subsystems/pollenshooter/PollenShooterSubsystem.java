@@ -13,7 +13,7 @@ public class PollenShooterSubsystem extends SubsystemBase {
 
     // private final PIDFCoefficients coeffs = new PIDFCoefficients(1,1,1,1);
     public PollenShooterSubsystem (HardwareMap hardwareMap) {
-        flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
+        flywheel = hardwareMap.get(DcMotorEx.class, "shooter_motor");
         flywheel.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         // flywheel.setPIDFCoefficients(coeffs);
         // populate velocity table later

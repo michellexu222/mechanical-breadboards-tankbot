@@ -16,8 +16,8 @@ public class TankDriveSubsystem extends SubsystemBase {
 
     public TankDriveSubsystem(HardwareMap hardwareMap) {
 
-        leftMotor = new MotorEx(hardwareMap, "left_drive");
-        rightMotor = new MotorEx(hardwareMap, "right_drive");
+        leftMotor = new MotorEx(hardwareMap, "left_wheel_motor");
+        rightMotor = new MotorEx(hardwareMap, "right_wheel_motor");
 
         drive = new DifferentialDrive(leftMotor, rightMotor);
     }

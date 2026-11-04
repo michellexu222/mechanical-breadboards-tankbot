@@ -1,7 +1,9 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.arcrobotics.ftclib.command.Command;
+import com.arcrobotics.ftclib.command.InstantCommand;
 import com.arcrobotics.ftclib.command.SequentialCommandGroup;
+import com.arcrobotics.ftclib.command.button.Button;
 import com.arcrobotics.ftclib.command.button.Trigger;
 import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.arcrobotics.ftclib.gamepad.GamepadKeys;
@@ -26,6 +28,10 @@ public abstract class BaseRobotContainer {
     // Declare Gamepads
     protected final GamepadEx gamepadEx1;
 
+    private Button intakeButton;
+    private Button reverseIntakeButton;
+    private Trigger pollenTrigger;
+
     public BaseRobotContainer(HardwareMap hardwareMap, GamepadEx driverGamepad, Telemetry telemetry) {
         // Assign gamepad reference passed from the Command OpMode
         this.gamepadEx1 = driverGamepad;
@@ -40,23 +46,35 @@ public abstract class BaseRobotContainer {
     protected abstract Command getAlignToTagCommand(int targetId);
     protected void configureSharedBindings() {
         // This example maps Gamepad 1 'A' Button to run the intake and uses whenPressed()
-        gamepadEx1.getGamepadButton(GamepadKeys.Button.A).toggleWhenPressed(new RunIntakeCommand(intake)); // we pass in the subsystem we just created to the command
-        gamepadEx1.getGamepadButton(GamepadKeys.Button.Y).whileHeld(new ReverseIntakeCommand(intake));
+        //gamepadEx1.getGamepadButton(GamepadKeys.Button.A).toggleWhenPressed(new RunIntakeCommand(intake)); // we pass in the subsystem we just created to the command
+        //gamepadEx1.getGamepadButton(GamepadKeys.Button.Y).whileHeld(new ReverseIntakeCommand(intake));
 
-        new Trigger(() -> gamepadEx1.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER) > 0.5)
-                .whenActive(new PollenShooterCommand(pollenShooter, vision, 30));
+        intakeButton = gamepadEx1.getGamepadButton(GamepadKeys.Button.A);
+        //intakeButton.whileHeld(new RunIntakeCommand(intake));
+        intakeButton.whenPressed(new InstantCommand(() -> intake.toggleIntake(), intake));
 
-//         uncomment for aim and shoot command
-//        Command aimAndShoot = new SequentialCommandGroup(
-//                getAlignToTagCommand(30),
-//                new PollenShooterCommand(pollenShooter, vision, 30)
-//        );
-//
+        reverseIntakeButton = gamepadEx1.getGamepadButton(GamepadKeys.Button.Y);
+        reverseIntakeButton.whileHeld(new ReverseIntakeCommand(intake));
+
+        pollenTrigger = new Trigger(() -> gamepadEx1.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER) > 0.5);
+        pollenTrigger.whileActiveContinuous(new PollenShooterCommand(pollenShooter, vision, 30));
+    }
+        
+
 //        new Trigger(() -> gamepadEx1.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER) > 0.5)
-//                .whenActive(aimAndShoot);
-    }
+//                .whenActive(new PollenShooterCommand(pollenShooter, vision, 30));
+//
+////         uncomment for aim and shoot command
+////        Command aimAndShoot = new SequentialCommandGroup(
+////                getAlignToTagCommand(30),
+////                new PollenShooterCommand(pollenShooter, vision, 30)
+////        );
+////
+////        new Trigger(() -> gamepadEx1.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER) > 0.5)
+////                .whenActive(aimAndShoot);
 
-    protected void configureDefaultCommands() {
 
-    }
+//    protected void configureDefaultCommands() {
+//
+//    }
 }
