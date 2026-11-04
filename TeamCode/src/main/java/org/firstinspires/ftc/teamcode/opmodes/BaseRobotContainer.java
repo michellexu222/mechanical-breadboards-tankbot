@@ -18,6 +18,8 @@ import org.firstinspires.ftc.teamcode.subsystems.intake.RunIntakeCommand;
 import org.firstinspires.ftc.teamcode.subsystems.pollenshooter.PollenShooterCommand;
 import org.firstinspires.ftc.teamcode.subsystems.pollenshooter.PollenShooterSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.vision.VisionSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.transfer.TransferSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.transfer.OpenGateCommand;
 
 
 public abstract class BaseRobotContainer {
@@ -25,6 +27,8 @@ public abstract class BaseRobotContainer {
     protected final IntakeSubsystem intake;
     protected final PollenShooterSubsystem pollenShooter;
     protected final VisionSubsystem vision;
+    protected final TransferSubsystem transfer;
+    
     // Declare Gamepads
     protected final GamepadEx gamepadEx1;
 
@@ -38,6 +42,7 @@ public abstract class BaseRobotContainer {
         intake = new IntakeSubsystem(hardwareMap, telemetry);
         pollenShooter = new PollenShooterSubsystem(hardwareMap);
         vision = new VisionSubsystem(hardwareMap);
+        transfer = new TransferSubsystem(hardwareMap);
 
         //configureButtonBindings(); // bind shared controls CALL IN CHILD CONSTRUCTORS AFTER HARDWARE INIT
         //configureDefaultCommands();
@@ -50,8 +55,14 @@ public abstract class BaseRobotContainer {
         //gamepadEx1.getGamepadButton(GamepadKeys.Button.Y).whileHeld(new ReverseIntakeCommand(intake));
 
         intakeButton = gamepadEx1.getGamepadButton(GamepadKeys.Button.A);
+        intakeButton.whenPressed(
+            new SequentialCommandGroup(
+                new InstantCommand(() -> intake.toggleIntake(), intake),
+                new OpenGateCommand(transfer)
+            )
+        );
         //intakeButton.whileHeld(new RunIntakeCommand(intake));
-        intakeButton.whenPressed(new InstantCommand(() -> intake.toggleIntake(), intake));
+        //intakeButton.whenPressed(new InstantCommand(() -> intake.toggleIntake(), intake));
 
         reverseIntakeButton = gamepadEx1.getGamepadButton(GamepadKeys.Button.Y);
         reverseIntakeButton.whileHeld(new ReverseIntakeCommand(intake));
