@@ -82,8 +82,8 @@ public class TankRobotContainer {
     private void configureDefaultBindings() {
         drive.setDefaultCommand(new TankDriveCommand(
                 drive,
-                () -> this.gamepadEx1.getLeftX(),
-                () -> this.gamepadEx1.getRightY()
+                () -> this.gamepadEx1.getLeftY(),
+                () -> this.gamepadEx1.getRightX()
         ));
     }
 
