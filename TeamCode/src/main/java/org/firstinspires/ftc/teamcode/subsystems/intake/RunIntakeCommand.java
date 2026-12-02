@@ -22,7 +22,7 @@ public class RunIntakeCommand extends CommandBase {
     @Override
     public void initialize() {
         // stuff in initialize() runs once
-        intakeSubsystem.setIntakePower(1.0); // set the intake motor to run at full power when the command is initialized
+        intakeSubsystem.setIntakePower(-1.0); // set the intake motor to run at full power when the command is initialized
     }
 
     @Override

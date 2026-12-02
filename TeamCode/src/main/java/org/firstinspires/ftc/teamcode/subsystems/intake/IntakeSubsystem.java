@@ -32,7 +32,7 @@ public class IntakeSubsystem extends SubsystemBase {
         if (isRunning) {
             stopIntake();
         } else {
-            setIntakePower(1.0);
+            setIntakePower(-1.0);
             isRunning = true;
         }
     }
@@ -43,7 +43,7 @@ public class IntakeSubsystem extends SubsystemBase {
     }
 
     public void runOuttake() {
-        intakeMotor.setPower(-1);
+        intakeMotor.setPower(1);
     }
     // The periodic method is called repeatedly while the op mode is active, as long as the subsystem is registered with the command scheduler.
     // Put any code here that you want to run repeatedly, such as sending telemetry data or checking sensor values.
