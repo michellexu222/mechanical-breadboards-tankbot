@@ -17,8 +17,8 @@ public class PollenShooterSubsystem extends SubsystemBase {
         flywheel.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         // flywheel.setPIDFCoefficients(coeffs);
         // populate velocity table later
-        velocityTable.put(0.65,2000.0); // (ty (degrees - use limelight readings), velocity (ticks per second))
-        velocityTable.put(2.0, 2000.0);
+        velocityTable.put(1.0,1200.0); // (ty (degrees - use limelight readings), velocity (ticks per second))
+        velocityTable.put(2.0, 1200.0);
     }
 
     public void runFlywheel (double ty) {
